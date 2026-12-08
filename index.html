@@ -63,8 +63,9 @@
   <button class="btn btn-export" onclick="exportCSV()">Exportar CSV</button>
 </div>
 
+<script src="inicial.js"></script>
 <script>
-const KEY = 'souza_leads_v2';
+const KEY = 'souza_leads_v3';
 let leads = [];
 let filtro = 'ALL';
 
@@ -84,10 +85,13 @@ function etapa(nome) {
 function novoLead(digits, rawName) {
   let nome = (rawName||'').trim();
   if (!nome) nome = 'Contato ' + digits;
+  nome = nome.replace(/^(EDP|CEMIG)\s*[-:]?\s*/i, '');
+  const conc = dddConc(digits, rawName);
+  if (conc !== 'OUTRO') nome = conc + ' ' + nome;
   const fmt = digits.length===11
     ? `(${digits.slice(0,2)}) ${digits.slice(2,7)}-${digits.slice(7)}`
     : `(${digits.slice(0,2)}) ${digits.slice(2,6)}-${digits.slice(6)}`;
-  return { id:digits, tel:digits, fmt, conc:dddConc(digits,nome), nome,
+  return { id:digits, tel:digits, fmt, conc, nome,
            etapa:etapa(nome), feito:false, nota:'' };
 }
 
@@ -129,7 +133,8 @@ function parseCsv(text) {
 function carregar() {
   const s = localStorage.getItem(KEY);
   if (s) { leads = JSON.parse(s); return; }
-  leads = [];
+  leads = INICIAL.map(l => Object.assign({}, l));
+  localStorage.setItem(KEY, JSON.stringify(leads));
 }
 function salvar() { localStorage.setItem(KEY, JSON.stringify(leads)); stats(); }
 function stats() {
