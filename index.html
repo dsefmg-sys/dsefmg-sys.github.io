@@ -39,13 +39,20 @@
   .footer-bar { position:fixed; bottom:0; left:0; right:0; background:#0b1120; padding:10px 14px; border-top:1px solid var(--border); display:flex; gap:10px; }
   .footer-bar .btn { flex:1; }
   .btn-export { background:#f59e0b; color:#451a03; }
+  .btn-gear { background:#334155; border:1px solid var(--border); color:var(--text); border-radius:50%;
+          width:34px; height:34px; font-size:17px; cursor:pointer; flex-shrink:0; line-height:1; }
+  .btn-gear:active { background:#475569; }
+  .cfg-modelo { display:flex; align-items:center; gap:6px; font-size:13px; margin-top:10px; font-weight:700; }
+  .cfg-modelo input { accent-color:#2563eb; }
   .empty { text-align:center; padding:60px 24px; color:var(--muted); }
   .empty b { color:var(--text); }
 </style>
 </head>
 <body>
 <header>
-  <h1>Souza Energia — Leads <span class="stats" id="stats"></span></h1>
+  <h1>Souza Energia — Leads <span style="display:flex;align-items:center;gap:8px;"><span class="stats" id="stats"></span>
+    <button class="btn-gear" onclick="abrirConfig()" title="Configurações" aria-label="Configurações">⚙</button>
+  </span></h1>
   <input type="search" id="search" placeholder="Buscar nome, número ou anotação (ex: janeiro)..." />
   <div class="chips" id="chips">
     <button class="chip active" data-f="ALL">Todos</button>
@@ -63,36 +70,85 @@
   <button class="btn" onclick="document.getElementById('fileInput').click()">Importar lista</button>
   <input type="file" id="fileInput" accept=".txt,.csv" style="display:none" />
   <button class="btn btn-export" onclick="exportCSV()">Exportar CSV</button>
-  <button class="btn" onclick="editarMensagem()" title="Mensagem do WhatsApp">💬 Mensagem</button>
 </div>
 
-<!-- Editor da mensagem do WhatsApp (vale para TODOS os leads) -->
-<div id="modalMsg" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:50; align-items:center; justify-content:center; padding:16px;">
-  <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; width:100%; max-width:420px;">
-    <h2 style="margin:0 0 4px; font-size:16px;">Mensagem do WhatsApp</h2>
-    <p style="margin:0 0 8px; font-size:12px; color:var(--muted);">Escreva UMA vez e vale para todos os leads. Use <b>{nome}</b> onde quiser que entre o nome do lead.</p>
-    <textarea id="msgTexto" style="margin-top:0; min-height:90px;"></textarea>
-    <div style="display:flex; gap:8px; margin-top:10px;">
-      <button class="btn btn-wpp" style="flex:1" onclick="salvarMensagem()">Salvar</button>
-      <button class="btn" style="flex:1" onclick="fecharMensagem()">Cancelar</button>
+<!-- CONFIGURAÇÕES (engrenagem do cabeçalho) -->
+<div id="modalCfg" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:50; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; width:100%; max-width:440px; max-height:92dvh; overflow:auto;">
+    <h2 style="margin:0 0 4px; font-size:16px;">⚙ Configurações</h2>
+    <p style="margin:0 0 4px; font-size:12px; color:var(--muted);">Modelos de mensagem do WhatsApp — o botão de cada lead usa a que estiver <b>marcada</b>. Use <b>{nome}</b> onde quiser que entre o nome do lead.</p>
+
+    <label class="cfg-modelo"><input type="radio" name="modeloMsg" value="0"> Modelo 1</label>
+    <textarea id="msg0" style="margin-top:4px; min-height:64px;"></textarea>
+    <label class="cfg-modelo"><input type="radio" name="modeloMsg" value="1"> Modelo 2</label>
+    <textarea id="msg1" style="margin-top:4px; min-height:64px;"></textarea>
+    <label class="cfg-modelo"><input type="radio" name="modeloMsg" value="2"> Modelo 3</label>
+    <textarea id="msg2" style="margin-top:4px; min-height:64px;"></textarea>
+
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button class="btn btn-wpp" style="flex:1" onclick="salvarConfig()">Salvar</button>
+      <button class="btn" style="flex:1" onclick="fecharConfig()">Cancelar</button>
     </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+    <button class="btn btn-del" id="btnLimpar" style="width:100%" onclick="limparContatos(this)">🗑 Apagar TODOS os contatos deste aparelho</button>
   </div>
 </div>
 
 <script src="inicial.js"></script>
 <script>
-const KEY = 'souza_leads_v4';
-const MSG_KEY = 'souza_leads_msg_v1';
-const MSG_PADRAO = 'Olá! Tudo bem? Aqui é da Souza Energia Solar.';
-// A mensagem é ÚNICA e editável na tela (botão “💬 Mensagem”): o que vale para todos os
-// leads é o texto salvo neste aparelho — {nome} vira o nome do lead na hora de abrir o zap.
-let mensagem = (() => { try { return localStorage.getItem(MSG_KEY) || MSG_PADRAO; } catch (e) { return MSG_PADRAO; } })();
-function editarMensagem() { document.getElementById('msgTexto').value = mensagem; document.getElementById('modalMsg').style.display = 'flex'; }
-function fecharMensagem() { document.getElementById('modalMsg').style.display = 'none'; }
-function salvarMensagem() {
-  mensagem = document.getElementById('msgTexto').value.trim() || MSG_PADRAO;
-  try { localStorage.setItem(MSG_KEY, mensagem); } catch (e) { /* sem storage: vale só nesta sessão */ }
-  fecharMensagem(); render();
+// v5: base nova, começa VAZIA — os contatos entram pelo botão “Importar lista” (ZapExport/CSV).
+const KEY = 'souza_leads_v5';
+const CFG_KEY = 'souza_leads_cfg_v1';
+const MODELOS_PADRAO = [
+  'Olá! Tudo bem? Aqui é da Souza Energia Solar.',
+  'Olá {nome}! Aqui é da Souza Energia Solar. Trabalhamos com energia solar e queria te passar uma proposta. Posso mandar?',
+  'Oi {nome}! Passando da Souza Energia pra saber se ficou alguma dúvida sobre a proposta. Qualquer coisa me chama!',
+];
+// CONFIGURAÇÕES (engrenagem do cabeçalho): 3 modelos de mensagem, uma MARCADA como a do zap.
+let cfg = (() => {
+  try {
+    const s = localStorage.getItem(CFG_KEY);
+    if (s) {
+      const c = JSON.parse(s);
+      if (c && Array.isArray(c.modelos)) return {
+        ativa: Number(c.ativa) >= 0 && Number(c.ativa) < 3 ? Number(c.ativa) : 0,
+        modelos: MODELOS_PADRAO.map((padrao, i) => (c.modelos[i] || '').trim() || padrao),
+      };
+    }
+    // Migração: quem tinha mensagem custom da versão anterior leva para o Modelo 1.
+    const antiga = localStorage.getItem('souza_leads_msg_v1');
+    const modelos = MODELOS_PADRAO.slice();
+    if (antiga && antiga.trim()) modelos[0] = antiga.trim();
+    return { ativa: 0, modelos };
+  } catch (e) { return { ativa: 0, modelos: MODELOS_PADRAO.slice() }; }
+})();
+function abrirConfig() {
+  cfg.modelos.forEach((t, i) => { document.getElementById('msg'+i).value = t; });
+  const radio = document.querySelector('input[name="modeloMsg"][value="' + cfg.ativa + '"]');
+  if (radio) radio.checked = true;
+  const btnLimpar = document.getElementById('btnLimpar');
+  delete btnLimpar.dataset.armado; btnLimpar.textContent = '🗑 Apagar TODOS os contatos deste aparelho';
+  document.getElementById('modalCfg').style.display = 'flex';
+}
+function fecharConfig() { document.getElementById('modalCfg').style.display = 'none'; }
+function salvarConfig() {
+  cfg.modelos = [0,1,2].map(i => document.getElementById('msg'+i).value.trim() || MODELOS_PADRAO[i]);
+  const marcado = document.querySelector('input[name="modeloMsg"]:checked');
+  cfg.ativa = marcado ? Number(marcado.value) : 0;
+  try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) { /* sem storage: vale só nesta sessão */ }
+  fecharConfig(); render();
+}
+// LIMPAR CONTATOS — mesmo espírito do apagar lead: dois toques, sem confirm() nativo
+// (WebView bloqueia o diálogo e o botão parecia não funcionar).
+function limparContatos(btn) {
+  if (btn.dataset.armado) {
+    leads = []; salvar(); render(); fecharConfig();
+    return;
+  }
+  btn.dataset.armado = '1';
+  btn.textContent = '⚠ Toque de novo para APAGAR TUDO (não volta)';
+  setTimeout(() => { delete btn.dataset.armado; btn.textContent = '🗑 Apagar TODOS os contatos deste aparelho'; }, 4000);
 }
 let leads = [];
 let filtro = 'ALL';
@@ -191,7 +247,8 @@ function render() {
     stats(); return;
   }
   vis.forEach(l => {
-    const msg = encodeURIComponent(mensagem.split('{nome}').join(l.nome));
+    const modeloAtivo = cfg.modelos[cfg.ativa] || MODELOS_PADRAO[0];
+    const msg = encodeURIComponent(modeloAtivo.split('{nome}').join(l.nome));
     const card = document.createElement('div');
     card.className = 'card' + (l.feito ? ' done' : '');
     card.innerHTML = `
