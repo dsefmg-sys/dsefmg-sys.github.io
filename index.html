@@ -91,11 +91,23 @@
     </div>
 
     <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+    <h2 style="margin:0 0 4px; font-size:14px;">☁ Nuvem (Supabase) — lista igual em todos os aparelhos</h2>
+    <p style="margin:0 0 6px; font-size:12px; color:var(--muted);">Cole a <b>URL</b> e a <b>chave anônima (anon key)</b> do seu projeto. O SQL para criar a tabela está no arquivo <b>supabase-setup.sql</b> do repositório.</p>
+    <input id="sbUrl" placeholder="https://xxxx.supabase.co" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:13px; margin-bottom:6px;">
+    <input id="sbKey" placeholder="eyJhbGciOi... (anon public key)" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:13px;">
+    <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+      <button class="btn btn-wpp" style="flex:1" onclick="salvarSupabase()">Conectar</button>
+      <button class="btn" onclick="desconectarSupabase()">Usar só este aparelho</button>
+      <span id="sbStatus" style="font-size:12px; color:var(--muted);"></span>
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
     <button class="btn btn-del" id="btnLimpar" style="width:100%" onclick="limparContatos(this)">🗑 Apagar TODOS os contatos deste aparelho</button>
   </div>
 </div>
 
 <script src="inicial.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // v5: base nova, começa VAZIA — os contatos entram pelo botão “Importar lista” (ZapExport/CSV).
 const KEY = 'souza_leads_v5';
@@ -127,8 +139,12 @@ function abrirConfig() {
   cfg.modelos.forEach((t, i) => { document.getElementById('msg'+i).value = t; });
   const radio = document.querySelector('input[name="modeloMsg"][value="' + cfg.ativa + '"]');
   if (radio) radio.checked = true;
+  document.getElementById('sbUrl').value = (sbCfg && sbCfg.url) || '';
+  document.getElementById('sbKey').value = (sbCfg && sbCfg.key) || '';
+  sbStatusTxt();
   const btnLimpar = document.getElementById('btnLimpar');
-  delete btnLimpar.dataset.armado; btnLimpar.textContent = '🗑 Apagar TODOS os contatos deste aparelho';
+  delete btnLimpar.dataset.armado;
+  btnLimpar.textContent = '🗑 Apagar TODOS os contatos' + (sbCfg ? ' (aparelho e nuvem)' : ' deste aparelho');
   document.getElementById('modalCfg').style.display = 'flex';
 }
 function fecharConfig() { document.getElementById('modalCfg').style.display = 'none'; }
@@ -152,6 +168,106 @@ function limparContatos(btn) {
 }
 let leads = [];
 let filtro = 'ALL';
+
+// ===== SUPABASE (nuvem) — offline-first: localStorage é a fonte, nuvem espelha =====
+const SB_CFG = 'souza_supabase_cfg';
+let sbCfg = (() => { try { return JSON.parse(localStorage.getItem(SB_CFG)) || null; } catch(e){ return null; } })();
+let sb = null;                    // cliente supabase-js
+let sbEmpurrando = null;          // timer do debounce
+let sbOk = false;                 // último push/pull deu certo?
+
+function sbCliente() {
+  if (!sbCfg) return null;
+  if (!sb) {
+    try { sb = supabase.createClient(sbCfg.url, sbCfg.key); }
+    catch(e) { console.warn('Supabase inválido:', e); return null; }
+  }
+  return sb;
+}
+function sbLinha(l) {
+  return { tel: l.tel, nome: l.nome, conc: l.conc, etapa: l.etapa,
+           feito: !!l.feito, nota: l.nota || '', atualizado: l.at || new Date().toISOString() };
+}
+function sbStatusTxt() {
+  const el = document.getElementById('sbStatus'); if (!el) return;
+  el.textContent = sbCfg ? (sbOk ? '● conectado' : '● tentando…') : '○ só este aparelho';
+}
+function salvarSupabase() {
+  const url = document.getElementById('sbUrl').value.trim().replace(/\/+$/,'');
+  const key = document.getElementById('sbKey').value.trim();
+  if (!url || !key) { alert('Preencha a URL e a chave do Supabase.'); return; }
+  sbCfg = { url, key }; sb = null; sbOk = false;
+  localStorage.setItem(SB_CFG, JSON.stringify(sbCfg));
+  sbStatusTxt(); fecharConfig();
+  sbSincronizar(true);
+}
+function desconectarSupabase() {
+  sbCfg = null; sb = null; sbOk = false;
+  localStorage.removeItem(SB_CFG);
+  sbStatusTxt(); fecharConfig();
+}
+// PUXAR: baixa a nuvem e funde com o local (a linha mais recente ganha; união dos contatos)
+async function sbPuxar() {
+  const c = sbCliente(); if (!c) return;
+  try {
+    const { data, error } = await c.from('leads').select('*');
+    if (error) throw error;
+    const idx = new Map(leads.map(l=>[l.tel,l]));
+    (data||[]).forEach(r => {
+      const loc = idx.get(r.tel);
+      if (!loc) {
+        idx.set(r.tel, { id:r.tel, tel:r.tel, fmt: r.tel.length===11
+            ? `(${r.tel.slice(0,2)}) ${r.tel.slice(2,7)}-${r.tel.slice(7)}`
+            : `(${r.tel.slice(0,2)}) ${r.tel.slice(2,6)}-${r.tel.slice(6)}`,
+          conc:r.conc, nome:r.nome, etapa:r.etapa, feito:!!r.feito, nota:r.nota||'',
+          at:r.atualizado||'' });
+      } else if ((r.atualizado||'') > (loc.at||'')) {
+        loc.nome=r.nome; loc.conc=r.conc; loc.etapa=r.etapa;
+        loc.feito=!!r.feito; loc.nota=r.nota||''; loc.at=r.atualizado||'';
+      }
+    });
+    leads = Array.from(idx.values());
+    sbOk = true; localStorage.setItem(KEY, JSON.stringify(leads)); stats(); render();
+  } catch(e) { console.warn('Puxar falhou:', e); sbOk = false; }
+  sbStatusTxt();
+}
+// EMPURRAR: espelha o estado local inteiro na nuvem (upsert + apaga os que saíram)
+async function sbEmpurrar() {
+  const c = sbCliente(); if (!c) return;
+  try {
+    const linhas = leads.map(sbLinha);
+    const { error } = await c.from('leads').upsert(linhas, { onConflict: 'tel' });
+    if (error) throw error;
+    if (linhas.length) {
+      const tels = linhas.map(l=>l.tel);
+      const { data: remotos, error: e2 } = await c.from('leads').select('tel');
+      if (e2) throw e2;
+      const fora = (remotos||[]).map(r=>r.tel).filter(t => !tels.includes(t));
+      if (fora.length) {
+        const { error: e3 } = await c.from('leads').delete().in('tel', fora);
+        if (e3) throw e3;
+      }
+    } else {
+      const { error: e4 } = await c.from('leads').delete().neq('tel', '');
+      if (e4) throw e4;
+    }
+    sbOk = true;
+  } catch(e) { console.warn('Empurrar falhou:', e); sbOk = false; }
+  sbStatusTxt();
+}
+// salva no local e agenda o espelho na nuvem (debounce 1,5s)
+function salvar() {
+  const agora = new Date().toISOString();
+  leads.forEach(l => { l.at = agora; });
+  localStorage.setItem(KEY, JSON.stringify(leads)); stats();
+  if (!sbCfg) return;
+  clearTimeout(sbEmpurrando);
+  sbEmpurrando = setTimeout(sbEmpurrar, 1500);
+}
+function sbSincronizar(puxarPrimeiro) {
+  if (!sbCfg) return;
+  if (puxarPrimeiro) sbPuxar(); else sbEmpurrar();
+}
 
 function dddConc(digits, rawName) {
   const ddd = digits.slice(0,2);
@@ -223,7 +339,7 @@ function carregar() {
   leads = INICIAL.map(l => Object.assign({}, l));
   localStorage.setItem(KEY, JSON.stringify(leads));
 }
-function salvar() { localStorage.setItem(KEY, JSON.stringify(leads)); stats(); }
+
 function stats() {
   const f = leads.filter(l=>l.feito).length;
   document.getElementById('stats').textContent = `${f}/${leads.length} feitos`;
@@ -307,7 +423,7 @@ document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () =
 }));
 document.getElementById('search').addEventListener('input', render);
 
-carregar(); render();
+carregar(); render(); sbStatusTxt(); if (sbCfg) sbSincronizar(true);
 </script>
 </body>
 </html>
