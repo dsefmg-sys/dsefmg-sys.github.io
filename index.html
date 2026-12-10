@@ -62,6 +62,7 @@
     <button class="chip" data-f="CEMIG">CEMIG</button>
     <button class="chip" data-f="FOLLOW">Com anotação</button>
   </div>
+  <div class="chips" id="chipsLista"></div>
 </header>
 
 <main class="list" id="list"></main>
@@ -296,14 +297,22 @@ function novoLead(digits, rawName) {
            etapa:etapa(nome), feito:false, nota:'' };
 }
 
-// aceita o TXT do ZapExport ("id,nome") e o CSV exportado por aqui
+// aceita o TXT do ZapExport ("id,nome") e o CSV exportado por aqui.
+// 1ª linha sem vírgula (ex.: "LEAD CEMIG") = nome da lista/etiqueta do zap:
+// os contatos do arquivo ficam etiquetados com ela e ganham um chip de filtro.
 function parseTxt(text) {
+  const linhas = text.split(/\r?\n/).map(x=>x.trim()).filter(x=>x);
+  let lista = '';
+  if (linhas.length && !linhas[0].includes(',') && !/^Conversas Vis/i.test(linhas[0]) && !/^Concessionaria;/i.test(linhas[0])) {
+    lista = linhas[0]; linhas.shift();
+  }
   const map = new Map(leads.map(l=>[l.id,l]));
-  text.split(/\r?\n/).forEach(line => {
-    if (!line.trim() || /^Conversas Vis/i.test(line) || /^Concessionaria;/i.test(line)) return;
+  linhas.forEach(line => {
+    if (/^Conversas Vis/i.test(line) || /^Concessionaria;/i.test(line)) return;
     const i = line.indexOf(',');
     if (i === -1) return;
     const rawId = line.slice(0,i).trim(), rawName = line.slice(i+1).trim();
+    if (!rawName) return;                                             // linha sem nome: lixo
     if (/^(17|144|0712|0612|4894|8619)/.test(rawId)) return;          // grupos/listas
     if (rawName.includes('+55 ') || rawName.includes('e mais ')) return;
     if (/Souza Energia|Atendimento Loja/i.test(rawName)) return;      // equipe interna
@@ -311,7 +320,10 @@ function parseTxt(text) {
     let d = rawId.replace(/\D/g,'');
     if (d.startsWith('0') && d.length===11) d = d.slice(1);
     if (d.length!==10 && d.length!==11) return;
-    if (!map.has(d)) map.set(d, novoLead(d, rawName));
+    if (map.has(d)) { if (lista && !map.get(d).lista) map.get(d).lista = lista; return; }
+    const l = novoLead(d, rawName);
+    if (lista) l.lista = lista;
+    map.set(d, l);
   });
   return Array.from(map.values());
 }
@@ -354,6 +366,7 @@ function visiveis() {
     if (filtro==='EDP'     && l.conc!=='EDP') return false;
     if (filtro==='CEMIG'   && l.conc!=='CEMIG') return false;
     if (filtro==='FOLLOW'  && !l.nota) return false;
+    if (filtro.startsWith('L:') && (l.lista||'') !== filtro.slice(2)) return false;
     if (q && !(`${l.nome} ${l.tel} ${l.nota} ${l.etapa}`.toLowerCase().includes(q))) return false;
     return true;
   });
@@ -362,6 +375,20 @@ function visiveis() {
 function render() {
   const list = document.getElementById('list');
   list.innerHTML = '';
+  // chips das listas importadas (etiquetas do zap, 1ª linha de cada TXT)
+  const cl = document.getElementById('chipsLista');
+  if (cl) {
+    const listas = [...new Set(leads.map(l=>l.lista).filter(Boolean))].sort();
+    cl.innerHTML = '';
+    listas.forEach(nm => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (filtro==='L:'+nm ? ' active' : '');
+      b.textContent = '📋 ' + nm;
+      b.onclick = () => { filtro = filtro==='L:'+nm ? 'ALL' : 'L:'+nm; render(); };
+      cl.appendChild(b);
+    });
+  }
+  document.querySelectorAll('#chips .chip').forEach(x=>x.classList.toggle('active', x.dataset.f===filtro));
   const vis = visiveis();
   if (!leads.length) {
     list.innerHTML = `<div class="empty"><b>Lista vazia.</b><br>Toque em <b>Importar lista</b> e escolha o arquivo TXT do WhatsApp (ZapExport). Os dados ficam salvos neste aparelho.</div>`;
