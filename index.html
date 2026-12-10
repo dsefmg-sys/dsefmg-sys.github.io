@@ -345,11 +345,10 @@ function stats() {
   document.getElementById('stats').textContent = `${f}/${leads.length} feitos`;
 }
 
-function render() {
+// critério único do que aparece na tela — usado por render() E pelo export
+function visiveis() {
   const q = document.getElementById('search').value.toLowerCase();
-  const list = document.getElementById('list');
-  list.innerHTML = '';
-  const vis = leads.filter(l => {
+  return leads.filter(l => {
     if (filtro==='PENDING' &&  l.feito) return false;
     if (filtro==='DONE'    && !l.feito) return false;
     if (filtro==='EDP'     && l.conc!=='EDP') return false;
@@ -358,6 +357,12 @@ function render() {
     if (q && !(`${l.nome} ${l.tel} ${l.nota} ${l.etapa}`.toLowerCase().includes(q))) return false;
     return true;
   });
+}
+
+function render() {
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  const vis = visiveis();
   if (!leads.length) {
     list.innerHTML = `<div class="empty"><b>Lista vazia.</b><br>Toque em <b>Importar lista</b> e escolha o arquivo TXT do WhatsApp (ZapExport). Os dados ficam salvos neste aparelho.</div>`;
     stats(); return;
@@ -397,13 +402,16 @@ function apagar(id, btn) {
   apagarArmando = { id, t: setTimeout(desarmarApagar, 3000) };
 }
 function exportCSV() {
+  const vis = visiveis();           // exporta exatamente a lista na tela (filtro + busca)
   const h = 'Concessionaria;Nome;Telefone;Categoria;Contatado;Anotacoes\n';
-  const rows = leads.map(l =>
+  const rows = vis.map(l =>
     `"${l.conc}";"${l.nome.replace(/"/g,'""')}";"${l.tel}";"${l.etapa}";"${l.feito?'SIM':'NAO'}";"${(l.nota||'').replace(/"/g,'""')}"`
   ).join('\n');
+  const sufixo = filtro==='ALL' ? '' : '_' + filtro.toLowerCase();
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\uFEFF'+h+rows], {type:'text/csv;charset=utf-8;'}));
-  a.download = 'leads_souza_energia.csv'; a.click();
+  a.download = 'leads_souza_energia' + sufixo + '.csv'; a.click();
+  alert(vis.length + ' contatos exportados (a lista que está na tela).');
 }
 
 document.getElementById('fileInput').addEventListener('change', e => {
