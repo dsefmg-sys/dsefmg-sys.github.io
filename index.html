@@ -187,7 +187,8 @@ function sbCliente() {
 }
 function sbLinha(l) {
   return { tel: l.tel, nome: l.nome, conc: l.conc, etapa: l.etapa,
-           feito: !!l.feito, nota: l.nota || '', atualizado: l.at || new Date().toISOString() };
+           feito: !!l.feito, nota: l.nota || '', lista: l.lista || '',
+           atualizado: l.at || new Date().toISOString() };
 }
 function sbStatusTxt() {
   const el = document.getElementById('sbStatus'); if (!el) return;
@@ -221,10 +222,10 @@ async function sbPuxar() {
             ? `(${r.tel.slice(0,2)}) ${r.tel.slice(2,7)}-${r.tel.slice(7)}`
             : `(${r.tel.slice(0,2)}) ${r.tel.slice(2,6)}-${r.tel.slice(6)}`,
           conc:r.conc, nome:r.nome, etapa:r.etapa, feito:!!r.feito, nota:r.nota||'',
-          at:r.atualizado||'' });
+          lista:r.lista||'', at:r.atualizado||'' });
       } else if ((r.atualizado||'') > (loc.at||'')) {
         loc.nome=r.nome; loc.conc=r.conc; loc.etapa=r.etapa;
-        loc.feito=!!r.feito; loc.nota=r.nota||''; loc.at=r.atualizado||'';
+        loc.feito=!!r.feito; loc.nota=r.nota||''; loc.lista=r.lista||''; loc.at=r.atualizado||'';
       }
     });
     leads = Array.from(idx.values());
@@ -320,7 +321,7 @@ function parseTxt(text) {
     let d = rawId.replace(/\D/g,'');
     if (d.startsWith('0') && d.length===11) d = d.slice(1);
     if (d.length!==10 && d.length!==11) return;
-    if (map.has(d)) { if (lista && !map.get(d).lista) map.get(d).lista = lista; return; }
+    if (map.has(d)) { if (lista) map.get(d).lista = lista; return; }  // reimport re-etiqueta (última importação vence)
     const l = novoLead(d, rawName);
     if (lista) l.lista = lista;
     map.set(d, l);
@@ -381,9 +382,10 @@ function render() {
     const listas = [...new Set(leads.map(l=>l.lista).filter(Boolean))].sort();
     cl.innerHTML = '';
     listas.forEach(nm => {
+      const n = leads.filter(l=>l.lista===nm).length;
       const b = document.createElement('button');
       b.className = 'chip' + (filtro==='L:'+nm ? ' active' : '');
-      b.textContent = '📋 ' + nm;
+      b.textContent = '📋 ' + nm + ' (' + n + ')';
       b.onclick = () => { filtro = filtro==='L:'+nm ? 'ALL' : 'L:'+nm; render(); };
       cl.appendChild(b);
     });

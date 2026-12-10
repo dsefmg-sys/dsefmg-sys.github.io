@@ -13,8 +13,12 @@ create table if not exists public.leads (
   etapa      text not null default 'Lead',
   feito      boolean not null default false,
   nota       text not null default '',
+  lista      text not null default '',   -- etiqueta/lista do zap (1ª linha do TXT importado)
   atualizado timestamptz not null default now()
 );
+
+-- quem já rodou o setup antes: garante a coluna lista
+alter table public.leads add column if not exists lista text not null default '';
 
 -- O site usa a chave anônima sem login, então a tabela é aberta para
 -- o anon. OK para um painel pessoal; QUALQUER um com o link do site
