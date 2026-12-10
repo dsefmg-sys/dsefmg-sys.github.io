@@ -33,6 +33,8 @@
   .btn-call { background:var(--call); color:#082f49; }
   .btn-check.on { background:var(--wpp); color:#052e16; }
   .btn-del { background:var(--del); color:#fff; padding:10px 12px; }
+  .btn-del.confirmar { background:#b91c1c; font-size:12px; padding:10px 8px; animation:pisca .8s infinite; }
+  @keyframes pisca { 50% { opacity:.7; } }
   textarea { width:100%; margin-top:10px; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:14px; resize:vertical; min-height:44px; }
   .footer-bar { position:fixed; bottom:0; left:0; right:0; background:#0b1120; padding:10px 14px; border-top:1px solid var(--border); display:flex; gap:10px; }
   .footer-bar .btn { flex:1; }
@@ -61,11 +63,37 @@
   <button class="btn" onclick="document.getElementById('fileInput').click()">Importar lista</button>
   <input type="file" id="fileInput" accept=".txt,.csv" style="display:none" />
   <button class="btn btn-export" onclick="exportCSV()">Exportar CSV</button>
+  <button class="btn" onclick="editarMensagem()" title="Mensagem do WhatsApp">💬 Mensagem</button>
+</div>
+
+<!-- Editor da mensagem do WhatsApp (vale para TODOS os leads) -->
+<div id="modalMsg" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:50; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; width:100%; max-width:420px;">
+    <h2 style="margin:0 0 4px; font-size:16px;">Mensagem do WhatsApp</h2>
+    <p style="margin:0 0 8px; font-size:12px; color:var(--muted);">Escreva UMA vez e vale para todos os leads. Use <b>{nome}</b> onde quiser que entre o nome do lead.</p>
+    <textarea id="msgTexto" style="margin-top:0; min-height:90px;"></textarea>
+    <div style="display:flex; gap:8px; margin-top:10px;">
+      <button class="btn btn-wpp" style="flex:1" onclick="salvarMensagem()">Salvar</button>
+      <button class="btn" style="flex:1" onclick="fecharMensagem()">Cancelar</button>
+    </div>
+  </div>
 </div>
 
 <script src="inicial.js"></script>
 <script>
 const KEY = 'souza_leads_v4';
+const MSG_KEY = 'souza_leads_msg_v1';
+const MSG_PADRAO = 'Olá! Tudo bem? Aqui é da Souza Energia Solar.';
+// A mensagem é ÚNICA e editável na tela (botão “💬 Mensagem”): o que vale para todos os
+// leads é o texto salvo neste aparelho — {nome} vira o nome do lead na hora de abrir o zap.
+let mensagem = (() => { try { return localStorage.getItem(MSG_KEY) || MSG_PADRAO; } catch (e) { return MSG_PADRAO; } })();
+function editarMensagem() { document.getElementById('msgTexto').value = mensagem; document.getElementById('modalMsg').style.display = 'flex'; }
+function fecharMensagem() { document.getElementById('modalMsg').style.display = 'none'; }
+function salvarMensagem() {
+  mensagem = document.getElementById('msgTexto').value.trim() || MSG_PADRAO;
+  try { localStorage.setItem(MSG_KEY, mensagem); } catch (e) { /* sem storage: vale só nesta sessão */ }
+  fecharMensagem(); render();
+}
 let leads = [];
 let filtro = 'ALL';
 
@@ -163,7 +191,7 @@ function render() {
     stats(); return;
   }
   vis.forEach(l => {
-    const msg = encodeURIComponent('Olá! Tudo bem? Aqui é da Souza Energia Solar.');
+    const msg = encodeURIComponent(mensagem.split('{nome}').join(l.nome));
     const card = document.createElement('div');
     card.className = 'card' + (l.feito ? ' done' : '');
     card.innerHTML = `
@@ -174,7 +202,7 @@ function render() {
         <a class="btn btn-wpp" href="https://wa.me/55${l.tel}?text=${msg}" target="_blank" rel="noopener" onclick="marcar('${l.id}')">WhatsApp</a>
         <a class="btn btn-call" href="tel:+55${l.tel}" onclick="marcar('${l.id}')">Ligar</a>
         <button class="btn btn-check ${l.feito?'on':''}" onclick="virar('${l.id}')">${l.feito?'✓ Feito':'Marcar'}</button>
-        <button class="btn btn-del" onclick="apagar('${l.id}')" title="Apagar">🗑</button>
+        <button class="btn btn-del" onclick="apagar('${l.id}', this)" title="Apagar">🗑</button>
       </div>
       <textarea placeholder="Anotação (ex: chamar em janeiro, conta R$ 450...)" oninput="nota('${l.id}', this.value)">${l.nota||''}</textarea>`;
     list.appendChild(card);
@@ -184,11 +212,16 @@ function render() {
 function marcar(id) { const l = leads.find(x=>x.id===id); if (l && !l.feito) { l.feito = true; salvar(); render(); } }
 function virar(id)  { const l = leads.find(x=>x.id===id); if (l) { l.feito = !l.feito; salvar(); render(); } }
 function nota(id, v){ const l = leads.find(x=>x.id===id); if (l) { l.nota = v; salvar(); } }
-function apagar(id) {
-  const l = leads.find(x=>x.id===id); if (!l) return;
-  if (confirm(`Apagar "${l.nome}" da lista? Não dá para desfazer.`)) {
-    leads = leads.filter(x=>x.id!==id); salvar(); render();
-  }
+// APAGAR EM DOIS TOQUES — sem confirm() nativo: em WebView (Instagram, WhatsApp etc.) o diálogo
+// é bloqueado e devolve "não" em silêncio, e o lead nunca saía da lista. Primeiro toque arma o
+// botão ("Confirmar?" por 3 s); o segundo apaga de verdade e some da hora.
+let apagarArmando = null;
+function desarmarApagar() { if (apagarArmando) { clearTimeout(apagarArmando.t); apagarArmando = null; render(); } }
+function apagar(id, btn) {
+  if (apagarArmando && apagarArmando.id === id) { apagarArmando = null; leads = leads.filter(x=>x.id!==id); salvar(); render(); return; }
+  desarmarApagar();
+  btn.classList.add('confirmar'); btn.textContent = 'Confirmar?';
+  apagarArmando = { id, t: setTimeout(desarmarApagar, 3000) };
 }
 function exportCSV() {
   const h = 'Concessionaria;Nome;Telefone;Categoria;Contatado;Anotacoes\n';
