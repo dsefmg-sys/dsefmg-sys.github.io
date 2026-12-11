@@ -174,7 +174,14 @@ function salvarConfig() {
 // (WebView bloqueia o diálogo e o botão parecia não funcionar).
 function limparContatos(btn) {
   if (btn.dataset.armado) {
+    const tinhaNuvem = !!sbCfg;
     leads = []; salvar(); render(); fecharConfig();
+    if (tinhaNuvem && sbOk === false) {
+      // tentou apagar a nuvem mas a conexão falhou: avisa antes de o puxar trazer tudo de volta
+      setTimeout(() => alert('Apagado neste aparelho, mas a NUVEM não respondeu — ao reconectar, os contatos podem voltar. Verifique URL/chave em ⚙ e apague de novo com "● conectado".'), 300);
+    } else if (!tinhaNuvem) {
+      setTimeout(() => alert('Apagado SÓ neste aparelho. Se a nuvem (Supabase) tiver contatos, eles voltam ao conectar. Conecte em ⚙ e apague de novo para limpar o banco.'), 300);
+    }
     return;
   }
   btn.dataset.armado = '1';
