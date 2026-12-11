@@ -338,7 +338,10 @@ function parseTxt(text) {
     if (/^(17|144|0712|0612|4894|8619)/.test(rawId)) return;          // grupos/listas
     if (rawName.includes('+55 ') || rawName.includes('e mais ')) return;
     if (/Souza Energia|Atendimento Loja/i.test(rawName)) return;      // equipe interna
-    if (ehPV(rawName)) return;                                        // pós-venda fora da base
+    // PV/Pós-Venda só é descartado em importação SEM lista (limpeza da base
+    // antiga). Quando o TXT tem etiqueta na 1ª linha, o usuário está
+    // importando a lista PÓS-VENDA de propósito: mantém tudo.
+    if (!lista && ehPV(rawName)) return;
     let d = rawId.replace(/\D/g,'');
     if (d.startsWith('0') && d.length===11) d = d.slice(1);
     if (d.length!==10 && d.length!==11) return;
