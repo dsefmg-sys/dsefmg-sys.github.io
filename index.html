@@ -496,7 +496,22 @@ document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () =
 }));
 document.getElementById('search').addEventListener('input', render);
 
-carregar(); render(); sbStatusTxt(); if (sbCfg) sbSincronizar(true);
+// PURGA DE EMERGÊNCIA (?limpar=1): apaga TUDO (aparelho + nuvem) numa abertura só,
+// sem depender do botão de dois toques. Uso: https://dsefmg-sys.github.io/?limpar=1
+// Fecha outras abas do site antes — aba antiga aberta pode re-salvar os dados.
+const _purga = new URLSearchParams(location.search).get('limpar') === '1';
+if (_purga) {
+  leads = [];
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  if (sbCfg) {
+    sbEmpurrar().then(() => setTimeout(() => location.replace(location.pathname), 800));
+  } else {
+    alert('Limpo SÓ neste aparelho — a nuvem não está configurada neste navegador.');
+    location.replace(location.pathname);
+  }
+} else {
+  carregar(); render(); sbStatusTxt(); if (sbCfg) sbSincronizar(true);
+}
 </script>
 </body>
 </html>
