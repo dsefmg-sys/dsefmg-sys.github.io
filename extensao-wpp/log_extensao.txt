@@ -838,3 +838,47 @@
 [21:39:26] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
 [21:39:28] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
 [21:39:29] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:31] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:32] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:34] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:35] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:37] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:38] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:40] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:42] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:43] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:44] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:46] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:47] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:49] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:50] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:52] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:53] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:55] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:56] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:58] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:59] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:40:01] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:40:02] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:40:04] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:40:05] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:40:07] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:40:08] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:40:10] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:40:11] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:40:13] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:40:14] script injetado (v3) {"url": "https://web.whatsapp.com/", "mundo": "MAIN"}
+[21:40:24] IndexedDB wawc aberto {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:40:24] todos os bancos IndexedDB {"bancos": ["/wa_voip_storage(21)", "fts-storage(90)", "jobs-storage(20)", "lru-media-storage-idb(30)", "model-storage(2180)", "offd-storage(50)", "pb_detect(1)", "responsiveness-db(4)", "signal-storage(90)", "status-storage(10)", "sw(2)", "wawc(140)", "wawc_db_enc(30)", "worker-storage(20)"]}
+[21:40:24] Cache Storage {"caches": ["wa_web_user_prefs_cache_store", "wa-stickers", "lru-media-array-buffer-cache"]}
+[21:40:24] OPFS raiz {"entradas": []}
+[21:40:57] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:41:15] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:17] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:17] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:41:18] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:20] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:21] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:23] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:24] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:26] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}

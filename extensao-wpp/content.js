@@ -144,33 +144,35 @@
   let _db = null, _stores = [];
   async function idbDiagnosticar() {
     try {
-      _db = await idbAbrir();
-      _stores = Array.from(_db.objectStoreNames);
-      log('IndexedDB wawc aberto', { stores: _stores });
-      // onde estão os dados? lista TODOS os bancos + cache + OPFS
-      try {
-        const dbs = await indexedDB.databases();
-        log('todos os bancos IndexedDB', { bancos: dbs.map(d => `${d.name}(${d.version})`) });
-      } catch (e) { log('databases() falhou', { err: String(e) }); }
-      try {
-        const chs = await caches.keys();
-        log('Cache Storage', { caches: chs.slice(0, 15) });
-      } catch (e) { log('caches.keys() falhou', { err: String(e) }); }
-      try {
-        const raiz = await navigator.storage.getDirectory();
-        const nomes = [];
-        for await (const [nome] of raiz.entries()) nomes.push(nome);
-        log('OPFS raiz', { entradas: nomes.slice(0, 20) });
-      } catch (e) { log('OPFS falhou', { err: String(e) }); }
+      // model-storage é onde o WA guarda os modelos (chat/contact/label)
+      const r = await new Promise((res, rej) => {
+        const q = indexedDB.open('model-storage');
+        q.onsuccess = () => res(q.result);
+        q.onerror = () => rej(q.error);
+      });
+      _db = r;
+      _stores = Array.from(r.objectStoreNames);
+      const contagens = {};
+      for (const s of _stores) {
+        try {
+          contagens[s] = await new Promise((res, rej) => {
+            const tx = r.transaction(s, 'readonly');
+            const rq = tx.objectStore(s).count();
+            rq.onsuccess = () => res(rq.result);
+            rq.onerror = () => rej(rq.error);
+          });
+        } catch (e) { contagens[s] = 'err'; }
+      }
+      log('model-storage aberto', { stores: contagens });
       return _stores;
     } catch (e) {
+      log('model-storage FALHOU', { err: String(e) });
       try {
-        const dbs = await indexedDB.databases();
-        log('IndexedDB wawc FALHOU', { err: String(e), bancos: dbs.map(d => d.name) });
-      } catch (e2) {
-        log('IndexedDB wawc FALHOU', { err: String(e), err2: String(e2) });
-      }
-      return [];
+        _db = await idbAbrir(); // wawc, como antes
+        _stores = Array.from(_db.objectStoreNames);
+        log('IndexedDB wawc aberto (fallback)', { stores: _stores });
+      } catch (e2) { log('wawc também falhou', { err: String(e2) }); }
+      return _stores;
     }
   }
 
