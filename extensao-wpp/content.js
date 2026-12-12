@@ -217,15 +217,16 @@
       const _num = (s) => { const m = String(s || '').match(/\d{10,15}/); return m ? m[0] : ''; };
       const numeroDe = new Map();
       const pushDe = new Map();
+      // nome completo possível: pushname, name, verifiedName do contato
       for (const c of contatosRaw) {
         const jid = typeof c.id === 'string' ? c.id : (c.id?._serialized ?? c.jid ?? c.key ?? '');
         if (!jid) continue;
         const chave = jid.replace(/@.*/, '');
-        // número direto no jid (xx@c.us) ou em campo phoneNumber/number
         let num = _num(jid.endsWith('@c.us') ? jid : (c.phoneNumber ?? c.number ?? ''));
         if (!num) num = _num(c.phoneNumber ?? c.number ?? '');
         if (num) numeroDe.set(chave, num);
-        if (c.pushname) pushDe.set(chave, c.pushname);
+        const nome = c.pushname || c.name || c.verifiedName || '';
+        if (nome) pushDe.set(chave, nome);
       }
 
       // monta etiqueta → jids a partir das associações
@@ -242,22 +243,28 @@
       log('associações usadas', { usados, etiquetas_com_chats: Object.keys(agrupado).length });
 
       let exportadas = 0;
+      const filtro = (painel.querySelector('#xp_filtro')?.value || '')
+        .split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
       for (const [etId, jids] of Object.entries(agrupado)) {
         const et = labels.find(l => l.id === etId);
         const nomeLista = (et && et.nome) || ('lista_' + etId);
+        if (filtro.length && !filtro.some(f => nomeLista.toLowerCase().includes(f))) continue;
         const linhas = [];
+        let semNome = 0;
         for (const jid of jids) {
           const chave = jid.replace(/@.*/, '');
           const num = numeroDe.get(chave);
           const nome = nomeDe.get(jid) || pushDe.get(chave) || '';
+          if (!nome) semNome++;
           if (num) linhas.push(`${num},${nome}`);
         }
         if (!linhas.length) continue;
         baixar(nomeLista + '.txt', nomeLista + '\n' + [...new Set(linhas)].join('\n'));
         exportadas++;
-        log('exportada (IDB)', { lista: nomeLista, contatos: linhas.length });
+        log('exportada (IDB)', { lista: nomeLista, contatos: linhas.length, sem_nome: semNome });
       }
-      status(exportadas ? `✅ ${exportadas} lista(s) exportada(s) via IndexedDB` : 'IDB: sem número resolvível — veja log');
+      if (!exportadas && filtro.length) status(`nenhuma lista casou com o filtro "${filtro.join(',')}"`);
+      else status(exportadas ? `✅ ${exportadas} lista(s) exportada(s) via IndexedDB` : 'IDB: sem número resolvível — veja log');
     } catch (e) {
       log('ERRO em exportarViaIDB', { err: String(e && e.stack || e).slice(0, 800) });
       status('erro IDB — veja log');
@@ -275,6 +282,7 @@
     <div id="xp_status" style="color:#94a3b8;margin:4px 0 8px">aguardando…</div>
     <button id="xp_exp" style="margin:2px 0;width:100%;padding:7px;border-radius:8px;border:0;background:#22c55e;color:#052e16;cursor:pointer">⬇️ Exportar etiquetas (webpack)</button>
     <button id="xp_idb" style="margin:2px 0;width:100%;padding:7px;border-radius:8px;border:0;background:#9333ea;color:#fff;cursor:pointer">🗄️ Exportar via IndexedDB</button>
+    <input id="xp_filtro" style="margin:2px 0;width:100%;padding:6px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font:12px sans-serif" value="LEAD CEMIG,LEAD EDP" title="Listas a exportar, separadas por vírgula (vazio = todas)"></input>
     <button id="xp_diag" style="margin:2px 0;width:100%;padding:7px;border-radius:8px;border:0;background:#2563eb;color:#fff;cursor:pointer">🔍 Diagnosticar módulos</button>
     <button id="xp_dom" style="margin:2px 0;width:100%;padding:7px;border-radius:8px;border:0;background:#334155;color:#fff;cursor:pointer">👁 Exportar lista visível (fallback)</button>
     <div id="xp_log" style="margin-top:8px;color:#94a3b8;white-space:pre-wrap;font-size:10px;max-height:18vh;overflow:auto"></div>`;

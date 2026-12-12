@@ -936,3 +936,62 @@
 [21:43:57] FALHA: sem Chat []
 [21:44:21] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
 [21:44:22] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:44:24] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:44:25] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:44:27] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:44:28] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:44:30] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:44:31] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:44:33] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:44:34] script injetado (v3) {"url": "https://web.whatsapp.com/", "mundo": "MAIN"}
+[21:44:54] model-storage aberto {"stores": {"abprop-event-sampling-configs": 0, "abpropConfigs": 3230, "abpropGroupConfigs": 245, "account-linking": 0, "acs-tokens": 0, "active-message-ranges": 221, "addons-unified": 0, "agent": 64, "biz-broadcast-campaigns": 0, "biz-broadcast-insights": 0, "blocklist": 245, "bot-profile": 1, "broadcast-metadata": 29, "business-broadcast-campaigns": 0, "business-profile": 109, "cart": 0, "chat": 2017, "chat-assignment": 0, "chat-thread-logging-pending-events": 92, "coexv2-bot-secret": 0, "coexv2-relay-receipt": 0, "collection-version": 5, "comments": 0, "contact": 34454, "contact_manager_metadata": 0, "ctwa-suggestion": 0, "customerData2": 0, "data-sharing-3pd-lid": 0, "data-sharing-3pd-lid-v2": 0, "device-list": 13277, "direct-connection-keys": 0, "download-3pd-signals": 0, "encrypted-mutations": 0, "event-responses": 0, "experience-id": 0, "favorite": 7, "favorite-stickers": 58, "fts-indexing-queue": 0, "ghs-reporting-token-info": 0, "group-history-participant": 7, "group-invite-v4": 0, "group-member-changes": 0, "group-metadata": 1611, "history-sync-notification": 0, "in-app-banner": 0, "in-app-signup-info": 0, "inactive-receipt": 0, "label": 16, "label-association": 1132, "la
+[21:45:01] labels {"total": 16}
+[21:45:01] label-association {"total": 1132, "amostra": ["{\"labelId\":\"27\",\"associationId\":\"101090712371234@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"101902998044741@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"102095684395225@lid\",\"type\":\"jid\"}"]}
+[21:45:04] contatos lidos {"total": 34454, "amostra": ["{\"id\":\"100004169539697@lid\",\"contactHash\":\"4S9f\",\"phoneNumber\":\"5514996089278@c.us\",\"phoneNumberCreatedAt\":1796742460,\"isAddressBookContact\":0,\"isContactSyncCompleted\":0,\"pnContactHash\":\"t28P\",\"pushname\":\"Edneia M Vicente\"}", "{\"id\":\"10003029225704@lid\",\"contactHash\":\"6CZ7\",\"phoneNumber\":\"5511941771300@c.us\",\"phoneNumberCreatedAt\":1796742548,\"pnContactHash\":\"u6Lk\",\"textStatusString\":\"✈️ 🇺🇸 🇨🇺 🇯🇲 🇰🇾 🇵🇦 🇵🇾 🇦🇷 🇲🇽 🇦🇪 🇹🇷 🇩🇴\",\"textStatusEphemeralDuration\":-", "{\"id\":\"100059903439014@lid\",\"contactHash\":\"WqHi\",\"phoneNumber\":\"5511995064110@c.us\",\"phoneNumberCreatedAt\":1796742341,\"isAddressBookContact\":0,\"isContactSyncCompleted\":0,\"pnContactHash\":\"et0k\",\"textStatusLastUpdateTime\":\"0\",\"disappearingModeDuration\""]}
+[21:45:04] associações usadas {"usados": 1132, "etiquetas_com_chats": 13}
+[21:45:04] exportada (IDB) {"lista": "PÓS-VENDA", "contatos": 498}
+[21:45:04] exportada (IDB) {"lista": "LEAD EDP", "contatos": 207}
+[21:45:04] exportada (IDB) {"lista": "LEAD CEMIG", "contatos": 262}
+[21:45:04] exportada (IDB) {"lista": "PROJETOS TERCEIROS", "contatos": 5}
+[21:45:04] exportada (IDB) {"lista": "USINAS", "contatos": 11}
+[21:45:04] exportada (IDB) {"lista": "SEGURO SOLAR", "contatos": 6}
+[21:45:04] exportada (IDB) {"lista": "GEO LEAD", "contatos": 4}
+[21:45:04] exportada (IDB) {"lista": "BANCO", "contatos": 48}
+[21:45:04] exportada (IDB) {"lista": "GEO CLIENTE", "contatos": 11}
+[21:45:04] exportada (IDB) {"lista": "EQUIPE", "contatos": 12}
+[21:45:04] exportada (IDB) {"lista": "PARCEIRO", "contatos": 17}
+[21:45:04] exportada (IDB) {"lista": "Starlink", "contatos": 8}
+[21:45:04] exportada (IDB) {"lista": "Novo cliente", "contatos": 1}
+[21:45:36] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:37] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:39] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:40] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:42] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:43] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:45] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:46] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:48] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:49] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:51] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:52] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:54] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:55] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:57] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:45:58] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:00] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:01] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:03] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:04] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:06] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:07] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:09] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:10] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:12] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:13] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:15] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:16] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:18] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:19] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:21] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:22] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:24] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
