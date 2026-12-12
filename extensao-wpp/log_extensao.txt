@@ -896,3 +896,43 @@
 [21:42:09] vínculo chat→etiqueta (IDB) {"via": "", "chats_com_etiqueta": 0}
 [21:42:09] FALHA IDB: nenhum vínculo — atributos de um chat ["id", "t", "unreadCount", "archive", "isLocked", "muteExpiration", "isAutoMuted", "name", "notSpam", "ephemeralDuration", "ephemeralSettingTimestamp", "endOfHistoryTransferType", "disappearingModeTrigger", "disappearingModeInitiatedByMe", "bizBotSystemMsgType", "capiThreadControl", "limitSharing", "historyChatId", "hasCtwaConsumerDataSharingDisclosureSystemMsg", "isSenderNewAccount", "isSenderSuspicious", "disappearingModeInitiator", "unreadMentionCount", "tcToken", "tcTokenTimestamp", "tcTokenSenderTimestamp"]
 [21:42:09] FALHA IDB: atributos de uma label ["id", "name", "colorIndex", "predefinedId", "orderIndex", "isActive", "type", "isImmutable"]
+[21:42:40] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:42] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:43] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:45] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:46] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:48] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:49] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:51] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:52] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:54] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:55] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:57] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:42:58] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:00] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:01] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:03] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:04] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:06] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:07] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:09] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:10] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:12] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:13] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:15] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:16] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:18] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:43:19] script injetado (v3) {"url": "https://web.whatsapp.com/", "mundo": "MAIN"}
+[21:43:34] labels {"total": 16}
+[21:43:34] label-association {"total": 1132, "amostra": ["{\"labelId\":\"27\",\"associationId\":\"101090712371234@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"101902998044741@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"102095684395225@lid\",\"type\":\"jid\"}"]}
+[21:43:34] contatos lidos {"total": 34454, "amostra": ["{\"id\":\"100004169539697@lid\",\"contactHash\":\"4S9f\",\"phoneNumber\":\"5514996089278@c.us\",\"phoneNumberCreatedAt\":1796742460,\"isAddressBookContact\":0,\"isContactSyncCompleted\":1,\"pnContactHash\":\"t28P\",\"pushname\":\"Edneia M Vicente\"}", "{\"id\":\"10003029225704@lid\",\"contactHash\":\"6CZ7\",\"phoneNumber\":\"5511941771300@c.us\",\"phoneNumberCreatedAt\":1796742548,\"pnContactHash\":\"u6Lk\",\"textStatusString\":\"✈️ 🇺🇸 🇨🇺 🇯🇲 🇰🇾 🇵🇦 🇵🇾 🇦🇷 🇲🇽 🇦🇪 🇹🇷 🇩🇴\",\"textStatusEphemeralDuration\":-", "{\"id\":\"100059903439014@lid\",\"contactHash\":\"WqHi\",\"phoneNumber\":\"5511995064110@c.us\",\"phoneNumberCreatedAt\":1796742341,\"isAddressBookContact\":0,\"isContactSyncCompleted\":1,\"pnContactHash\":\"et0k\",\"textStatusLastUpdateTime\":\"0\",\"disappearingModeDuration\""]}
+[21:43:34] associações usadas {"usados": 0, "etiquetas_com_chats": 0}
+[21:43:37] model-storage aberto {"stores": {"abprop-event-sampling-configs": 0, "abpropConfigs": 3230, "abpropGroupConfigs": 245, "account-linking": 0, "acs-tokens": 0, "active-message-ranges": 221, "addons-unified": 0, "agent": 64, "biz-broadcast-campaigns": 0, "biz-broadcast-insights": 0, "blocklist": 245, "bot-profile": 1, "broadcast-metadata": 29, "business-broadcast-campaigns": 0, "business-profile": 109, "cart": 0, "chat": 2017, "chat-assignment": 0, "chat-thread-logging-pending-events": 92, "coexv2-bot-secret": 0, "coexv2-relay-receipt": 0, "collection-version": 5, "comments": 0, "contact": 34454, "contact_manager_metadata": 0, "ctwa-suggestion": 0, "customerData2": 0, "data-sharing-3pd-lid": 0, "data-sharing-3pd-lid-v2": 0, "device-list": 13277, "direct-connection-keys": 0, "download-3pd-signals": 0, "encrypted-mutations": 0, "event-responses": 0, "experience-id": 0, "favorite": 7, "favorite-stickers": 58, "fts-indexing-queue": 0, "ghs-reporting-token-info": 0, "group-history-participant": 7, "group-invite-v4": 0, "group-member-changes": 0, "group-metadata": 1611, "history-sync-notification": 0, "in-app-banner": 0, "in-app-signup-info": 0, "inactive-receipt": 0, "label": 16, "label-association": 1132, "la
+[21:43:55] labels {"total": 16}
+[21:43:55] label-association {"total": 1132, "amostra": ["{\"labelId\":\"27\",\"associationId\":\"101090712371234@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"101902998044741@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"102095684395225@lid\",\"type\":\"jid\"}"]}
+[21:43:55] contatos lidos {"total": 34454, "amostra": ["{\"id\":\"100004169539697@lid\",\"contactHash\":\"4S9f\",\"phoneNumber\":\"5514996089278@c.us\",\"phoneNumberCreatedAt\":1796742460,\"isAddressBookContact\":0,\"isContactSyncCompleted\":0,\"pnContactHash\":\"t28P\",\"pushname\":\"Edneia M Vicente\"}", "{\"id\":\"10003029225704@lid\",\"contactHash\":\"6CZ7\",\"phoneNumber\":\"5511941771300@c.us\",\"phoneNumberCreatedAt\":1796742548,\"pnContactHash\":\"u6Lk\",\"textStatusString\":\"✈️ 🇺🇸 🇨🇺 🇯🇲 🇰🇾 🇵🇦 🇵🇾 🇦🇷 🇲🇽 🇦🇪 🇹🇷 🇩🇴\",\"textStatusEphemeralDuration\":-", "{\"id\":\"100059903439014@lid\",\"contactHash\":\"WqHi\",\"phoneNumber\":\"5511995064110@c.us\",\"phoneNumberCreatedAt\":1796742341,\"isAddressBookContact\":0,\"isContactSyncCompleted\":0,\"pnContactHash\":\"et0k\",\"textStatusLastUpdateTime\":\"0\",\"disappearingModeDuration\""]}
+[21:43:55] associações usadas {"usados": 0, "etiquetas_com_chats": 0}
+[21:43:57] nenhum módulo capturado ainda
+[21:43:57] FALHA: sem Chat []
+[21:44:21] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:44:22] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}

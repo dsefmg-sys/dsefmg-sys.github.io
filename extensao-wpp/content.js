@@ -216,13 +216,16 @@
       }
       const _num = (s) => { const m = String(s || '').match(/\d{10,15}/); return m ? m[0] : ''; };
       const numeroDe = new Map();
+      const pushDe = new Map();
       for (const c of contatosRaw) {
         const jid = typeof c.id === 'string' ? c.id : (c.id?._serialized ?? c.jid ?? c.key ?? '');
         if (!jid) continue;
+        const chave = jid.replace(/@.*/, '');
         // número direto no jid (xx@c.us) ou em campo phoneNumber/number
         let num = _num(jid.endsWith('@c.us') ? jid : (c.phoneNumber ?? c.number ?? ''));
         if (!num) num = _num(c.phoneNumber ?? c.number ?? '');
-        if (num) numeroDe.set(jid.replace(/@.*/, ''), num);
+        if (num) numeroDe.set(chave, num);
+        if (c.pushname) pushDe.set(chave, c.pushname);
       }
 
       // monta etiqueta → jids a partir das associações
@@ -230,7 +233,7 @@
       let usados = 0;
       for (const a of assoc) {
         const etId = String(a.labelId ?? a.labelID ?? a.label ?? '');
-        let jid = a.chatId ?? a.chatJid ?? a.chat ?? a.parentKey ?? '';
+        let jid = a.associationId ?? a.chatId ?? a.chatJid ?? a.chat ?? a.parentKey ?? '';
         if (typeof jid === 'object') jid = jid._serialized ?? jid.id ?? jid.jid ?? '';
         if (!etId || !jid) continue;
         usados++;
@@ -244,8 +247,9 @@
         const nomeLista = (et && et.nome) || ('lista_' + etId);
         const linhas = [];
         for (const jid of jids) {
-          const num = numeroDe.get(jid.replace(/@.*/, ''));
-          const nome = nomeDe.get(jid) || '';
+          const chave = jid.replace(/@.*/, '');
+          const num = numeroDe.get(chave);
+          const nome = nomeDe.get(jid) || pushDe.get(chave) || '';
           if (num) linhas.push(`${num},${nome}`);
         }
         if (!linhas.length) continue;
