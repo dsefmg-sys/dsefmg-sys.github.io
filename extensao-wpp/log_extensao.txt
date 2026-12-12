@@ -995,3 +995,83 @@
 [21:46:21] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
 [21:46:22] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
 [21:46:24] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:25] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:27] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:28] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:30] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:31] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:33] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:34] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:36] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:37] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:46:38] script injetado (v3) {"url": "https://web.whatsapp.com/", "mundo": "MAIN"}
+[21:46:53] labels {"total": 16}
+[21:46:53] label-association {"total": 1132, "amostra": ["{\"labelId\":\"27\",\"associationId\":\"101090712371234@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"101902998044741@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"102095684395225@lid\",\"type\":\"jid\"}"]}
+[21:46:53] model-storage aberto {"stores": {"abprop-event-sampling-configs": 0, "abpropConfigs": 3230, "abpropGroupConfigs": 245, "account-linking": 0, "acs-tokens": 0, "active-message-ranges": 221, "addons-unified": 0, "agent": 64, "biz-broadcast-campaigns": 0, "biz-broadcast-insights": 0, "blocklist": 245, "bot-profile": 1, "broadcast-metadata": 29, "business-broadcast-campaigns": 0, "business-profile": 109, "cart": 0, "chat": 2017, "chat-assignment": 0, "chat-thread-logging-pending-events": 92, "coexv2-bot-secret": 0, "coexv2-relay-receipt": 0, "collection-version": 5, "comments": 0, "contact": 34454, "contact_manager_metadata": 0, "ctwa-suggestion": 0, "customerData2": 0, "data-sharing-3pd-lid": 0, "data-sharing-3pd-lid-v2": 0, "device-list": 13277, "direct-connection-keys": 0, "download-3pd-signals": 0, "encrypted-mutations": 0, "event-responses": 0, "experience-id": 0, "favorite": 7, "favorite-stickers": 58, "fts-indexing-queue": 0, "ghs-reporting-token-info": 0, "group-history-participant": 7, "group-invite-v4": 0, "group-member-changes": 0, "group-metadata": 1611, "history-sync-notification": 0, "in-app-banner": 0, "in-app-signup-info": 0, "inactive-receipt": 0, "label": 16, "label-association": 1132, "la
+[21:46:54] contatos lidos {"total": 34454, "amostra": ["{\"id\":\"100004169539697@lid\",\"contactHash\":\"4S9f\",\"phoneNumber\":\"5514996089278@c.us\",\"phoneNumberCreatedAt\":1796742460,\"isAddressBookContact\":0,\"isContactSyncCompleted\":1,\"pnContactHash\":\"t28P\",\"pushname\":\"Edneia M Vicente\"}", "{\"id\":\"10003029225704@lid\",\"contactHash\":\"6CZ7\",\"phoneNumber\":\"5511941771300@c.us\",\"phoneNumberCreatedAt\":1796742548,\"pnContactHash\":\"u6Lk\",\"textStatusString\":\"✈️ 🇺🇸 🇨🇺 🇯🇲 🇰🇾 🇵🇦 🇵🇾 🇦🇷 🇲🇽 🇦🇪 🇹🇷 🇩🇴\",\"textStatusEphemeralDuration\":-", "{\"id\":\"100059903439014@lid\",\"contactHash\":\"WqHi\",\"phoneNumber\":\"5511995064110@c.us\",\"phoneNumberCreatedAt\":1796742341,\"isAddressBookContact\":0,\"isContactSyncCompleted\":1,\"pnContactHash\":\"et0k\",\"textStatusLastUpdateTime\":\"0\",\"disappearingModeDuration\""]}
+[21:46:54] associações usadas {"usados": 1132, "etiquetas_com_chats": 13}
+[21:46:54] exportada (IDB) {"lista": "LEAD EDP", "contatos": 207, "sem_nome": 12}
+[21:46:54] exportada (IDB) {"lista": "LEAD CEMIG", "contatos": 262, "sem_nome": 12}
+[21:47:03] labels {"total": 16}
+[21:47:03] label-association {"total": 1132, "amostra": ["{\"labelId\":\"27\",\"associationId\":\"101090712371234@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"101902998044741@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"102095684395225@lid\",\"type\":\"jid\"}"]}
+[21:47:11] contatos lidos {"total": 34454, "amostra": ["{\"id\":\"100004169539697@lid\",\"contactHash\":\"4S9f\",\"phoneNumber\":\"5514996089278@c.us\",\"phoneNumberCreatedAt\":1796742460,\"isAddressBookContact\":0,\"isContactSyncCompleted\":0,\"pnContactHash\":\"t28P\",\"pushname\":\"Edneia M Vicente\"}", "{\"id\":\"10003029225704@lid\",\"contactHash\":\"6CZ7\",\"phoneNumber\":\"5511941771300@c.us\",\"phoneNumberCreatedAt\":1796742548,\"pnContactHash\":\"u6Lk\",\"textStatusString\":\"✈️ 🇺🇸 🇨🇺 🇯🇲 🇰🇾 🇵🇦 🇵🇾 🇦🇷 🇲🇽 🇦🇪 🇹🇷 🇩🇴\",\"textStatusEphemeralDuration\":-", "{\"id\":\"100059903439014@lid\",\"contactHash\":\"WqHi\",\"phoneNumber\":\"5511995064110@c.us\",\"phoneNumberCreatedAt\":1796742341,\"isAddressBookContact\":0,\"isContactSyncCompleted\":0,\"pnContactHash\":\"et0k\",\"textStatusLastUpdateTime\":\"0\",\"disappearingModeDuration\""]}
+[21:47:11] exportada (IDB) {"lista": "LEAD CEMIG", "contatos": 262, "sem_nome": 12}
+[21:47:11] associações usadas {"usados": 1132, "etiquetas_com_chats": 13}
+[21:47:11] exportada (IDB) {"lista": "LEAD EDP", "contatos": 207, "sem_nome": 12}
+[21:47:25] labels {"total": 16}
+[21:47:25] label-association {"total": 1132, "amostra": ["{\"labelId\":\"27\",\"associationId\":\"101090712371234@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"101902998044741@lid\",\"type\":\"jid\"}", "{\"labelId\":\"27\",\"associationId\":\"102095684395225@lid\",\"type\":\"jid\"}"]}
+[21:47:25] contatos lidos {"total": 34454, "amostra": ["{\"id\":\"100004169539697@lid\",\"contactHash\":\"4S9f\",\"phoneNumber\":\"5514996089278@c.us\",\"phoneNumberCreatedAt\":1796742460,\"isAddressBookContact\":0,\"isContactSyncCompleted\":0,\"pnContactHash\":\"t28P\",\"pushname\":\"Edneia M Vicente\"}", "{\"id\":\"10003029225704@lid\",\"contactHash\":\"6CZ7\",\"phoneNumber\":\"5511941771300@c.us\",\"phoneNumberCreatedAt\":1796742548,\"pnContactHash\":\"u6Lk\",\"textStatusString\":\"✈️ 🇺🇸 🇨🇺 🇯🇲 🇰🇾 🇵🇦 🇵🇾 🇦🇷 🇲🇽 🇦🇪 🇹🇷 🇩🇴\",\"textStatusEphemeralDuration\":-", "{\"id\":\"100059903439014@lid\",\"contactHash\":\"WqHi\",\"phoneNumber\":\"5511995064110@c.us\",\"phoneNumberCreatedAt\":1796742341,\"isAddressBookContact\":0,\"isContactSyncCompleted\":0,\"pnContactHash\":\"et0k\",\"textStatusLastUpdateTime\":\"0\",\"disappearingModeDuration\""]}
+[21:47:25] associações usadas {"usados": 1132, "etiquetas_com_chats": 13}
+[21:47:25] exportada (IDB) {"lista": "LEAD EDP", "contatos": 207, "sem_nome": 12}
+[21:47:25] exportada (IDB) {"lista": "LEAD CEMIG", "contatos": 262, "sem_nome": 12}
+[21:47:40] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:41] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:43] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:44] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:46] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:47] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:49] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:50] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:52] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:53] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:55] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:56] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:58] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:47:59] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:01] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:02] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:04] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:05] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:07] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:08] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:10] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:11] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:13] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:14] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:16] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:17] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:19] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:20] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:22] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:23] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:25] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:26] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:28] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:29] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:31] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:32] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:34] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:35] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:37] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:38] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:40] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:41] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:43] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:44] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:46] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:47] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:49] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:50] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:52] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:48:53] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:49:41] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
