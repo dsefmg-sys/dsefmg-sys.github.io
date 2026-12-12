@@ -107,14 +107,7 @@
 
     <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
     <h2 style="margin:0 0 4px; font-size:14px;">☁ Nuvem (Supabase) — lista igual em todos os aparelhos</h2>
-    <p style="margin:0 0 6px; font-size:12px; color:var(--muted);">Cole a <b>URL</b> e a <b>chave anônima (anon key)</b> do seu projeto. O SQL para criar a tabela está no arquivo <b>supabase-setup.sql</b> do repositório.</p>
-    <input id="sbUrl" placeholder="https://xxxx.supabase.co" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:13px; margin-bottom:6px;">
-    <input id="sbKey" placeholder="eyJhbGciOi... (anon public key)" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:13px;">
-    <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
-      <button class="btn btn-wpp" style="flex:1" onclick="salvarSupabase()">Conectar</button>
-      <button class="btn" onclick="desconectarSupabase()">Usar só este aparelho</button>
-      <span id="sbStatus" style="font-size:12px; color:var(--muted);"></span>
-    </div>
+    <p style="margin:0 0 6px; font-size:12px; color:var(--muted);">Conexão fixa no código (11/12). Status: <span id="sbStatus" style="font-size:12px;"></span></p>
 
     <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
     <button class="btn btn-del" id="btnLimpar" style="width:100%" onclick="limparContatos(this)">🗑 Apagar TODOS os contatos deste aparelho</button>
@@ -154,8 +147,6 @@ function abrirConfig() {
   cfg.modelos.forEach((t, i) => { document.getElementById('msg'+i).value = t; });
   const radio = document.querySelector('input[name="modeloMsg"][value="' + cfg.ativa + '"]');
   if (radio) radio.checked = true;
-  document.getElementById('sbUrl').value = (sbCfg && sbCfg.url) || '';
-  document.getElementById('sbKey').value = (sbCfg && sbCfg.key) || '';
   sbStatusTxt();
   const btnLimpar = document.getElementById('btnLimpar');
   delete btnLimpar.dataset.armado;
@@ -193,7 +184,9 @@ let filtro = 'ALL';
 
 // ===== SUPABASE (nuvem) — offline-first: localStorage é a fonte, nuvem espelha =====
 const SB_CFG = 'souza_supabase_cfg';
-let sbCfg = (() => { try { return JSON.parse(localStorage.getItem(SB_CFG)) || null; } catch(e){ return null; } })();
+// Conexão FIXA (11/12): config manual removida do painel — contatos sempre na nuvem.
+let sbCfg = { url: 'https://feccogerdeteogcazser.supabase.co',
+              key: 'sb_publishable_CCGKS9lSO2ywcdA9uaykjw_xqj0XL-u' };
 let sb = null;                    // cliente supabase-js
 let sbEmpurrando = null;          // timer do debounce
 let sbOk = false;                 // último push/pull deu certo?
@@ -215,20 +208,7 @@ function sbStatusTxt() {
   const el = document.getElementById('sbStatus'); if (!el) return;
   el.textContent = sbCfg ? (sbOk ? '● conectado' : '● tentando…') : '○ só este aparelho';
 }
-function salvarSupabase() {
-  const url = document.getElementById('sbUrl').value.trim().replace(/\/+$/,'');
-  const key = document.getElementById('sbKey').value.trim();
-  if (!url || !key) { alert('Preencha a URL e a chave do Supabase.'); return; }
-  sbCfg = { url, key }; sb = null; sbOk = false;
-  localStorage.setItem(SB_CFG, JSON.stringify(sbCfg));
-  sbStatusTxt(); fecharConfig();
-  sbSincronizar(true);
-}
-function desconectarSupabase() {
-  sbCfg = null; sb = null; sbOk = false;
-  localStorage.removeItem(SB_CFG);
-  sbStatusTxt(); fecharConfig();
-}
+// (config manual do Supabase removida em 11/12 — conexão fixa no topo)
 // PUXAR: baixa a nuvem e funde com o local (a linha mais recente ganha; união dos contatos)
 async function sbPuxar() {
   const c = sbCliente(); if (!c) return;
