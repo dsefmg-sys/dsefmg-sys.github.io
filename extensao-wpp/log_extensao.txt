@@ -806,3 +806,35 @@
 [21:37:51] FALHA: nenhum módulo capturado em 40 tentativas
 [21:37:53] FALHA: nenhum módulo capturado em 40 tentativas
 [21:37:54] FALHA: nenhum módulo capturado em 40 tentativas
+[21:38:16] FALHA: nenhum módulo capturado em 40 tentativas
+[21:38:17] FALHA: nenhum módulo capturado em 40 tentativas
+[21:38:18] FALHA: nenhum módulo capturado em 40 tentativas
+[21:38:20] FALHA: nenhum módulo capturado em 40 tentativas
+[21:38:20] script injetado (v3) {"url": "https://web.whatsapp.com/", "mundo": "MAIN"}
+[21:38:30] IndexedDB wawc aberto {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:38:51] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:38:52] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:38:53] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:38:54] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:38:56] nenhum módulo capturado ainda
+[21:38:56] FALHA: sem Chat []
+[21:38:56] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:38:58] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:38:58] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:38:59] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:39:00] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:39:00] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:39:00] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:39:00] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:39:01] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:39:01] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:39:01] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:39:01] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:39:01] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:39:01] FALHA IDB: stores {"stores": ["core_wam", "core_wam_meta", "l10n", "logs", "ps_meta", "ps_tokens", "user", "wam", "wam_meta", "worker_wam_events"]}
+[21:39:22] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:23] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:25] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:26] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:28] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:39:29] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}

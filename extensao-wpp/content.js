@@ -147,9 +147,23 @@
       _db = await idbAbrir();
       _stores = Array.from(_db.objectStoreNames);
       log('IndexedDB wawc aberto', { stores: _stores });
+      // onde estão os dados? lista TODOS os bancos + cache + OPFS
+      try {
+        const dbs = await indexedDB.databases();
+        log('todos os bancos IndexedDB', { bancos: dbs.map(d => `${d.name}(${d.version})`) });
+      } catch (e) { log('databases() falhou', { err: String(e) }); }
+      try {
+        const chs = await caches.keys();
+        log('Cache Storage', { caches: chs.slice(0, 15) });
+      } catch (e) { log('caches.keys() falhou', { err: String(e) }); }
+      try {
+        const raiz = await navigator.storage.getDirectory();
+        const nomes = [];
+        for await (const [nome] of raiz.entries()) nomes.push(nome);
+        log('OPFS raiz', { entradas: nomes.slice(0, 20) });
+      } catch (e) { log('OPFS falhou', { err: String(e) }); }
       return _stores;
     } catch (e) {
-      // tenta listar todos os bancos
       try {
         const dbs = await indexedDB.databases();
         log('IndexedDB wawc FALHOU', { err: String(e), bancos: dbs.map(d => d.name) });
