@@ -882,3 +882,17 @@
 [21:41:23] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
 [21:41:24] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
 [21:41:26] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:27] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:29] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:30] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:32] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:33] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:35] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:36] FALHA: nenhum módulo em 40 tentativas {"mundo": "MAIN"}
+[21:41:37] script injetado (v3) {"url": "https://web.whatsapp.com/", "mundo": "MAIN"}
+[21:41:57] model-storage aberto {"stores": {"abprop-event-sampling-configs": 0, "abpropConfigs": 3230, "abpropGroupConfigs": 245, "account-linking": 0, "acs-tokens": 0, "active-message-ranges": 221, "addons-unified": 0, "agent": 64, "biz-broadcast-campaigns": 0, "biz-broadcast-insights": 0, "blocklist": 245, "bot-profile": 1, "broadcast-metadata": 29, "business-broadcast-campaigns": 0, "business-profile": 109, "cart": 0, "chat": 2017, "chat-assignment": 0, "chat-thread-logging-pending-events": 92, "coexv2-bot-secret": 0, "coexv2-relay-receipt": 0, "collection-version": 5, "comments": 0, "contact": 34454, "contact_manager_metadata": 0, "ctwa-suggestion": 0, "customerData2": 0, "data-sharing-3pd-lid": 0, "data-sharing-3pd-lid-v2": 0, "device-list": 13276, "direct-connection-keys": 0, "download-3pd-signals": 0, "encrypted-mutations": 0, "event-responses": 0, "experience-id": 0, "favorite": 7, "favorite-stickers": 58, "fts-indexing-queue": 0, "ghs-reporting-token-info": 0, "group-history-participant": 7, "group-invite-v4": 0, "group-member-changes": 0, "group-metadata": 1611, "history-sync-notification": 0, "in-app-banner": 0, "in-app-signup-info": 0, "inactive-receipt": 0, "label": 16, "label-association": 1132, "la
+[21:42:09] labels lidas do IDB {"total": 16, "amostra": ["{\"id\":\"27\",\"name\":\"LEAD EDP\",\"colorIndex\":19,\"orderIndex\":27,\"isActive\":true,\"type\":5,\"isImmutable\":false}", "{\"id\":\"4\",\"name\":\"PÓS-VENDA\",\"colorIndex\":10,\"orderIndex\":4,\"isActive\":true,\"type\":5,\"isImmutable\":false}", "{\"id\":\"42\",\"name\":\"LEAD CEMIG\",\"colorIndex\":19,\"orderIndex\":42,\"isActive\":true,\"type\":5,\"isImmutable\":false}"]}
+[21:42:09] chats no IDB {"store": "chat", "total": 2017, "amostraChaves": ["0@c.us", "10183803719734@lid", "102233224015939@lid", "102259027345632@lid", "104076100501606@lid"]}
+[21:42:09] vínculo chat→etiqueta (IDB) {"via": "", "chats_com_etiqueta": 0}
+[21:42:09] FALHA IDB: nenhum vínculo — atributos de um chat ["id", "t", "unreadCount", "archive", "isLocked", "muteExpiration", "isAutoMuted", "name", "notSpam", "ephemeralDuration", "ephemeralSettingTimestamp", "endOfHistoryTransferType", "disappearingModeTrigger", "disappearingModeInitiatedByMe", "bizBotSystemMsgType", "capiThreadControl", "limitSharing", "historyChatId", "hasCtwaConsumerDataSharingDisclosureSystemMsg", "isSenderNewAccount", "isSenderSuspicious", "disappearingModeInitiator", "unreadMentionCount", "tcToken", "tcTokenTimestamp", "tcTokenSenderTimestamp"]
+[21:42:09] FALHA IDB: atributos de uma label ["id", "name", "colorIndex", "predefinedId", "orderIndex", "isActive", "type", "isImmutable"]

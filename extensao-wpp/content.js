@@ -182,86 +182,78 @@
   async function exportarViaIDB() {
     status('lendo IndexedDB…');
     try {
-      if (!_db) await idbDiagnosticar();
+      if (!_db || !_stores.includes('label')) await idbDiagnosticar();
       if (!_db) return;
-      const nomeStore = _stores.find(s => /^label/i.test(s)) || _stores.find(s => /label/i.test(s));
-      const chatStore = _stores.find(s => /^chat$/i.test(s)) || _stores.find(s => /chat/i.test(s) && !/label|unread|event/i.test(s));
-      if (!nomeStore) { status('sem store de label no IDB'); log('FALHA IDB: stores', { stores: _stores }); return; }
 
-      const labelsRaw = await idbLer(_db, nomeStore);
-      log('labels lidas do IDB', { total: labelsRaw.length,
-        amostra: labelsRaw.slice(0, 3).map(l => JSON.stringify(l).slice(0, 200)) });
+      // labels
+      const labelsRaw = await idbLer(_db, 'label');
+      const labels = labelsRaw.map(l => ({ id: String(l.id), nome: l.name || '' })).filter(l => l.nome);
+      log('labels', { total: labels.length });
 
+      // A LIGAÇÃO: store label-association
+      if (!_stores.includes('label-association')) {
+        status('sem label-association'); log('FALHA: stores', { stores: _stores }); return;
+      }
+      const assoc = await idbLer(_db, 'label-association');
+      log('label-association', { total: assoc.length,
+        amostra: assoc.slice(0, 3).map(a => JSON.stringify(a).slice(0, 300)) });
+
+      // nomes dos chats
       let chatsRaw = [];
-      if (chatStore) {
-        const chaves = await idbChaves(_db, chatStore);
-        log('chats no IDB', { store: chatStore, total: chaves.length, amostraChaves: chaves.slice(0, 5) });
-        chatsRaw = await idbLer(_db, chatStore);
-      }
-
-      // normaliza labels
-      const labels = labelsRaw.map(l => ({
-        id: l.id ?? l.key ?? '',
-        nome: l.name ?? l.nome ?? '',
-        cru: l,
-      })).filter(l => l.nome);
-
-      // vínculo chat→label: chat.labels / chat.labelIds / label.chats
-      const vinculos = {};
-      let via = '';
-      for (const c of chatsRaw) {
-        const jid = c.id ?? c.jid ?? c.key;
-        const ls = c.labels || c.labelIds || [];
-        if (jid && ls.length) {
-          via = (c.labels ? 'chat.labels' : 'chat.labelIds');
-          const cid = typeof jid === 'string' ? jid : (jid._serialized ?? jid.id ?? '');
-          (vinculos[cid] = vinculos[cid] || []).push(...ls.map(l => (typeof l === 'object' ? (l.id ?? l.toString()) : l)));
-        }
-      }
-      // caminho pela etiqueta: label.chats / label.assoc
-      if (!Object.keys(vinculos).length) {
-        for (const l of labels) {
-          const ls = l.cru.chats || l.cru.assoc || [];
-          if (ls.length) {
-            via = 'label.chats/assoc';
-            const etId = String(l.id);
-            for (const c of ls) {
-              const cid = typeof c === 'string' ? c : (c.id?._serialized ?? c.id ?? c.jid ?? '');
-              if (cid) (vinculos[cid] = vinculos[cid] || []).push(etId);
-            }
-          }
-        }
-      }
-      log('vínculo chat→etiqueta (IDB)', { via, chats_com_etiqueta: Object.keys(vinculos).length });
-
-      // nome do contato: chat store costuma ter name/pushname
+      if (_stores.includes('chat')) chatsRaw = await idbLer(_db, 'chat');
       const nomeDe = new Map();
       for (const c of chatsRaw) {
         const jid = typeof c.id === 'string' ? c.id : (c.id?._serialized ?? c.jid ?? '');
-        if (jid) nomeDe.set(jid, c.name || c.pushname || c.contact?.name || '');
+        if (jid) nomeDe.set(jid, c.name || '');
       }
 
-      const agrupado = {};
-      for (const [cid, lids] of Object.entries(vinculos)) {
-        for (const lid of lids) (agrupado[lid] = agrupado[lid] || []).push(cid);
+      // contatos (para resolver número a partir de @lid)
+      let contatosRaw = [];
+      if (_stores.includes('contact')) {
+        contatosRaw = await idbLer(_db, 'contact');
+        log('contatos lidos', { total: contatosRaw.length,
+          amostra: contatosRaw.slice(0, 3).map(c => JSON.stringify(c).slice(0, 250)) });
       }
+      const _num = (s) => { const m = String(s || '').match(/\d{10,15}/); return m ? m[0] : ''; };
+      const numeroDe = new Map();
+      for (const c of contatosRaw) {
+        const jid = typeof c.id === 'string' ? c.id : (c.id?._serialized ?? c.jid ?? c.key ?? '');
+        if (!jid) continue;
+        // número direto no jid (xx@c.us) ou em campo phoneNumber/number
+        let num = _num(jid.endsWith('@c.us') ? jid : (c.phoneNumber ?? c.number ?? ''));
+        if (!num) num = _num(c.phoneNumber ?? c.number ?? '');
+        if (num) numeroDe.set(jid.replace(/@.*/, ''), num);
+      }
+
+      // monta etiqueta → jids a partir das associações
+      const agrupado = {};
+      let usados = 0;
+      for (const a of assoc) {
+        const etId = String(a.labelId ?? a.labelID ?? a.label ?? '');
+        let jid = a.chatId ?? a.chatJid ?? a.chat ?? a.parentKey ?? '';
+        if (typeof jid === 'object') jid = jid._serialized ?? jid.id ?? jid.jid ?? '';
+        if (!etId || !jid) continue;
+        usados++;
+        (agrupado[etId] = agrupado[etId] || []).push(jid);
+      }
+      log('associações usadas', { usados, etiquetas_com_chats: Object.keys(agrupado).length });
+
       let exportadas = 0;
-      for (const [etId, cids] of Object.entries(agrupado)) {
-        const et = labels.find(l => String(l.id) === String(etId));
-        const linhas = cids
-          .map(cid => `${_jidLimpo(cid)},${nomeDe.get(cid) || ''}`)
-          .filter(l => /^\d{10,13},/.test(l));
-        if (!linhas.length) continue;
+      for (const [etId, jids] of Object.entries(agrupado)) {
+        const et = labels.find(l => l.id === etId);
         const nomeLista = (et && et.nome) || ('lista_' + etId);
-        baixar(nomeLista + '.txt', nomeLista + '\n' + linhas.join('\n'));
+        const linhas = [];
+        for (const jid of jids) {
+          const num = numeroDe.get(jid.replace(/@.*/, ''));
+          const nome = nomeDe.get(jid) || '';
+          if (num) linhas.push(`${num},${nome}`);
+        }
+        if (!linhas.length) continue;
+        baixar(nomeLista + '.txt', nomeLista + '\n' + [...new Set(linhas)].join('\n'));
         exportadas++;
         log('exportada (IDB)', { lista: nomeLista, contatos: linhas.length });
       }
-      if (!exportadas && chatsRaw.length) {
-        log('FALHA IDB: nenhum vínculo — atributos de um chat', Object.keys(chatsRaw[0] || {}));
-        if (labelsRaw.length) log('FALHA IDB: atributos de uma label', Object.keys(labelsRaw[0] || {}));
-      }
-      status(exportadas ? `✅ ${exportadas} lista(s) via IndexedDB` : 'IDB: sem vínculo — veja log');
+      status(exportadas ? `✅ ${exportadas} lista(s) exportada(s) via IndexedDB` : 'IDB: sem número resolvível — veja log');
     } catch (e) {
       log('ERRO em exportarViaIDB', { err: String(e && e.stack || e).slice(0, 800) });
       status('erro IDB — veja log');
