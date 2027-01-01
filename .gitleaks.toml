@@ -1,0 +1,16 @@
+# Config do gitleaks: estende as regras padrao.
+# A chave "publishable" do Supabase (sb_publishable_...) e publica por
+# desenho: ela vai no codigo do navegador e quem protege os dados e o
+# RLS (revisado na Fase 0). Sem esta excecao o CI acusaria a chave
+# publica como se fosse segredo. Chave secreta (sb_secret_...,
+# service_role) continua sendo acusada normalmente.
+title = "gitleaks - dsefmg-sys.github.io"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chave publishable do Supabase (publica por desenho; protecao e o RLS)"
+regexes = [
+  '''sb_publishable_[A-Za-z0-9_-]+''',
+]
