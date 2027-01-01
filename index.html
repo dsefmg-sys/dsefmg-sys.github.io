@@ -45,6 +45,8 @@
   .cfg-modelo { display:flex; align-items:center; gap:6px; font-size:13px; margin-top:10px; font-weight:700; }
   .cfg-modelo input { accent-color:#2563eb; }
   .empty { text-align:center; padding:60px 24px; color:var(--muted); }
+  .login-campo { width:100%; padding:11px 12px; margin-top:8px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:15px; }
+  .login-erro { display:none; margin:10px 0 0; font-size:13px; color:#fca5a5; }
   .empty b { color:var(--text); }
 </style>
 </head>
@@ -66,6 +68,22 @@
 </header>
 
 <main class="list" id="list"></main>
+
+<!-- LOGIN DA NUVEM: sem sessão, nada é lido/gravado no Supabase.
+     O uso local (neste aparelho) continua disponível sem login. -->
+<div id="modalLogin" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.72); z-index:60; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; width:100%; max-width:380px;">
+    <h2 style="margin:0 0 4px; font-size:17px;">Entrar — Souza Energia</h2>
+    <p style="margin:0; font-size:13px; color:var(--muted);">Entre para sincronizar os leads entre os aparelhos. A sessão fica salva neste aparelho.</p>
+    <form id="formLogin">
+      <input class="login-campo" id="loginEmail" type="email" autocomplete="username" placeholder="E-mail" required />
+      <input class="login-campo" id="loginSenha" type="password" autocomplete="current-password" placeholder="Senha" required />
+      <p class="login-erro" id="loginErro"></p>
+      <button class="btn btn-wpp" id="btnEntrar" type="submit" style="width:100%; margin-top:12px;">Entrar</button>
+    </form>
+    <button class="btn" style="width:100%; margin-top:8px;" onclick="fecharLogin()">Continuar só neste aparelho</button>
+  </div>
+</div>
 
 <div class="footer-bar">
   <button class="btn" onclick="document.getElementById('fileInput').click()">Importar lista</button>
@@ -108,6 +126,11 @@
     <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
     <h2 style="margin:0 0 4px; font-size:14px;">☁ Nuvem (Supabase) — lista igual em todos os aparelhos</h2>
     <p style="margin:0 0 6px; font-size:12px; color:var(--muted);">Conexão fixa no código (11/12). Status: <span id="sbStatus" style="font-size:12px;"></span></p>
+    <p style="margin:0 0 8px; font-size:12px; color:var(--muted);">Conta: <span id="sbConta">não conectado</span></p>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-wpp" id="btnAbrirLogin" style="flex:1" onclick="fecharConfig(); abrirLogin();">Entrar</button>
+      <button class="btn" id="btnSair" style="flex:1; display:none;" onclick="sbSair()">Sair</button>
+    </div>
 
     <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
     <button class="btn btn-del" id="btnLimpar" style="width:100%" onclick="limparContatos(this)">🗑 Apagar TODOS os contatos deste aparelho</button>
@@ -190,11 +213,15 @@ let sbCfg = { url: 'https://feccogerdeteogcazser.supabase.co',
 let sb = null;                    // cliente supabase-js
 let sbEmpurrando = null;          // timer do debounce
 let sbOk = false;                 // último push/pull deu certo?
+let sbSessao = null;              // sessão autenticada (null = nuvem pausada)
+let sbPuxando = false;            // evita pull duplicado (login + evento de auth)
 
 function sbCliente() {
   if (!sbCfg) return null;
   if (!sb) {
-    try { sb = supabase.createClient(sbCfg.url, sbCfg.key); }
+    try { sb = supabase.createClient(sbCfg.url, sbCfg.key, { auth: {
+      persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
+    } }); }
     catch(e) { console.warn('Supabase inválido:', e); return null; }
   }
   return sb;
@@ -206,12 +233,72 @@ function sbLinha(l) {
 }
 function sbStatusTxt() {
   const el = document.getElementById('sbStatus'); if (!el) return;
-  el.textContent = sbCfg ? (sbOk ? '● conectado' : '● tentando…') : '○ só este aparelho';
+  el.textContent = !sbCfg ? '○ só este aparelho'
+    : !sbSessao ? '○ aguardando login (nuvem pausada)'
+    : (sbOk ? '● conectado' : '● tentando…');
+  const conta = document.getElementById('sbConta');
+  if (conta) conta.textContent = sbSessao && sbSessao.user ? sbSessao.user.email : 'não conectado';
+  const entrar = document.getElementById('btnAbrirLogin');
+  const sair = document.getElementById('btnSair');
+  if (entrar) entrar.style.display = sbSessao ? 'none' : '';
+  if (sair) sair.style.display = sbSessao ? '' : 'none';
+}
+// ===== LOGIN (Supabase Auth) — dados só depois de autenticado =====
+function abrirLogin() {
+  document.getElementById('loginErro').style.display = 'none';
+  document.getElementById('modalLogin').style.display = 'flex';
+  setTimeout(() => document.getElementById('loginEmail').focus(), 50);
+}
+function fecharLogin() { document.getElementById('modalLogin').style.display = 'none'; }
+async function sbEntrar(ev) {
+  ev.preventDefault();
+  const c = sbCliente(); if (!c) return;
+  const btn = document.getElementById('btnEntrar');
+  const erro = document.getElementById('loginErro');
+  btn.disabled = true; btn.textContent = 'Entrando…'; erro.style.display = 'none';
+  try {
+    const { data, error } = await c.auth.signInWithPassword({
+      email: document.getElementById('loginEmail').value.trim(),
+      password: document.getElementById('loginSenha').value,
+    });
+    if (error) throw error;
+    sbSessao = data.session;
+    document.getElementById('loginSenha').value = '';
+    fecharLogin(); sbStatusTxt(); sbPuxar();
+  } catch (e) {
+    console.warn('Login falhou:', e);
+    erro.textContent = 'Não foi possível entrar. Confira e-mail e senha.';
+    erro.style.display = 'block';
+  } finally { btn.disabled = false; btn.textContent = 'Entrar'; }
+}
+async function sbSair() {
+  const c = sbCliente(); if (!c) return;
+  try { await c.auth.signOut(); } catch (e) { console.warn('Sair falhou:', e); }
+  sbSessao = null; sbOk = false; sbStatusTxt(); fecharConfig(); abrirLogin();
+}
+async function sbIniciarAuth() {
+  const c = sbCliente(); if (!c) { sbStatusTxt(); return; }
+  document.getElementById('formLogin').addEventListener('submit', sbEntrar);
+  c.auth.onAuthStateChange((_evento, sessao) => {
+    const tinha = !!sbSessao;
+    sbSessao = sessao;
+    sbStatusTxt();
+    if (sessao && !tinha) { fecharLogin(); sbPuxar(); }
+  });
+  try {
+    const { data } = await c.auth.getSession();
+    sbSessao = data.session;
+  } catch (e) { console.warn('Sessão não verificada:', e); sbSessao = null; }
+  sbStatusTxt();
+  if (sbSessao) sbPuxar(); else abrirLogin();
 }
 // (config manual do Supabase removida em 11/12 — conexão fixa no topo)
 // PUXAR: baixa a nuvem e funde com o local (a linha mais recente ganha; união dos contatos)
 async function sbPuxar() {
+  if (!sbSessao) { sbStatusTxt(); return; }
+  if (sbPuxando) return;
   const c = sbCliente(); if (!c) return;
+  sbPuxando = true;
   try {
     const { data, error } = await c.from('leads').select('*');
     if (error) throw error;
@@ -232,10 +319,12 @@ async function sbPuxar() {
     leads = Array.from(idx.values());
     sbOk = true; localStorage.setItem(KEY, JSON.stringify(leads)); stats(); render();
   } catch(e) { console.warn('Puxar falhou:', e); sbOk = false; }
+  finally { sbPuxando = false; }
   sbStatusTxt();
 }
 // EMPURRAR: espelha o estado local inteiro na nuvem (upsert + apaga os que saíram)
 async function sbEmpurrar() {
+  if (!sbSessao) { sbStatusTxt(); return; }
   const c = sbCliente(); if (!c) return;
   try {
     const linhas = leads.map(sbLinha);
@@ -268,7 +357,7 @@ function salvar() {
   sbEmpurrando = setTimeout(sbEmpurrar, 1500);
 }
 function sbSincronizar(puxarPrimeiro) {
-  if (!sbCfg) return;
+  if (!sbCfg || !sbSessao) return;
   if (puxarPrimeiro) sbPuxar(); else sbEmpurrar();
 }
 
@@ -487,14 +576,17 @@ const _purga = new URLSearchParams(location.search).get('limpar') === '1';
 if (_purga) {
   leads = [];
   try { localStorage.removeItem(KEY); } catch (e) {}
-  if (sbCfg) {
-    sbEmpurrar().then(() => setTimeout(() => location.replace(location.pathname), 800));
-  } else {
-    alert('Limpo SÓ neste aparelho — a nuvem não está configurada neste navegador.');
-    location.replace(location.pathname);
-  }
+  // A nuvem só é apagada com sessão autenticada; sem login, limpa só o aparelho.
+  sbIniciarAuth().then(() => {
+    if (sbSessao) {
+      sbEmpurrar().then(() => setTimeout(() => location.replace(location.pathname), 800));
+    } else {
+      alert('Limpo SÓ neste aparelho — entre na conta e abra ?limpar=1 de novo para limpar também a nuvem.');
+      location.replace(location.pathname);
+    }
+  });
 } else {
-  carregar(); render(); sbStatusTxt(); if (sbCfg) sbSincronizar(true);
+  carregar(); render(); sbStatusTxt(); sbIniciarAuth();
 }
 </script>
 </body>
